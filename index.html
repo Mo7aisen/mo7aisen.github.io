@@ -25,24 +25,52 @@
 
       <main id="top">
         <section class="hero">
-          <p class="eyebrow">PhD Researcher</p>
-          <h1>Building trustworthy medical AI for segmentation under shift.</h1>
-          <p class="lead">
-            I am Mohammed Mohaisen, a PhD researcher at the Artificial
-            Intelligence Research Group, Budapest University of Technology and
-            Economics. My current work focuses on medical image segmentation,
-            active learning, data curation, and boundary-aware evaluation for
-            more reliable clinical AI systems.
-          </p>
-          <div class="hero-actions">
-            <a class="button button-primary" href="#projects">Selected work</a>
-            <a class="button button-secondary" href="#contact">Contact</a>
+          <div class="hero-grid">
+            <div class="hero-main">
+              <p class="eyebrow">Mohammed Mohaisen · PhD Researcher</p>
+              <h1>Building trustworthy medical AI for segmentation under shift.</h1>
+              <p class="lead">
+                I am a PhD researcher at the Artificial Intelligence Research
+                Group at BME, working on medical image segmentation, active
+                learning, data curation, and boundary-aware evaluation for more
+                reliable clinical AI systems.
+              </p>
+              <div class="hero-actions">
+                <a class="button button-primary" href="#projects">Selected work</a>
+                <a class="button button-secondary" href="#contact">Contact</a>
+              </div>
+              <ul class="interest-tags" aria-label="Research interests">
+                <li>Medical image segmentation</li>
+                <li>Active learning</li>
+                <li>Boundary Dice and HD95</li>
+                <li>Dataset shift</li>
+                <li>Data curation</li>
+                <li>Trustworthy evaluation</li>
+              </ul>
+            </div>
+            <aside class="hero-card">
+              <p class="hero-card-kicker">Currently</p>
+              <h2>PhD research at BME</h2>
+              <p>
+                Based in Budapest and working on reliable evaluation for
+                boundary-critical medical AI, especially in chest radiograph
+                segmentation.
+              </p>
+              <dl class="hero-facts">
+                <dt>Group</dt>
+                <dd>Artificial Intelligence Research Group</dd>
+                <dt>Department</dt>
+                <dd>Department of Measurement and Information Systems</dd>
+                <dt>University</dt>
+                <dd>Budapest University of Technology and Economics</dd>
+              </dl>
+              <div class="hero-links">
+                <a href="https://www.mit.bme.hu/en/phd-students/mohaisen" target="_blank" rel="noreferrer">BME</a>
+                <a href="https://github.com/Mo7aisen" target="_blank" rel="noreferrer">GitHub</a>
+                <a href="https://orcid.org/0009-0003-8774-0078" target="_blank" rel="noreferrer">ORCID</a>
+              </div>
+            </aside>
           </div>
-          <ul class="hero-highlights" aria-label="Research highlights">
-            <li>Lung segmentation and chest radiographs</li>
-            <li>Active learning, uncertainty, and hidden-error analysis</li>
-            <li>Dataset shift, curation, and trustworthy evaluation</li>
-          </ul>
         </section>
 
         <section class="section" id="about">
@@ -95,6 +123,45 @@
                 </dd>
               </dl>
             </aside>
+          </div>
+        </section>
+
+        <section class="section" id="approach">
+          <div class="section-heading">
+            <p class="section-kicker">Approach</p>
+            <h2>What I care about in research</h2>
+          </div>
+          <div class="card-grid">
+            <article class="info-card info-card-strong">
+              <h3>Claims should survive harder evaluation</h3>
+              <p>
+                I am interested in results that remain defensible when moving
+                from validation surfaces to cleaner, stricter, or shifted test
+                settings.
+              </p>
+            </article>
+            <article class="info-card">
+              <h3>Boundary failures matter</h3>
+              <p>
+                Small overlap differences can hide clinically meaningful contour
+                errors. That is why I care about HD95, boundary Dice, and
+                structure-aware analysis.
+              </p>
+            </article>
+            <article class="info-card">
+              <h3>Data quality is part of the method</h3>
+              <p>
+                Curated subsets, annotation quality, and cohort design can
+                change conclusions as much as the acquisition rule itself.
+              </p>
+            </article>
+            <article class="info-card">
+              <h3>Mechanism is better than vague intuition</h3>
+              <p>
+                I try to understand why a strategy works, when it collapses, and
+                what signal is actually being preserved during selection.
+              </p>
+            </article>
           </div>
         </section>
 
@@ -160,6 +227,11 @@
                   Benchmark manuscript on active learning, Dice, and HD95 for
                   chest radiograph lung segmentation.
                 </p>
+                <p class="pub-summary">
+                  A benchmark-focused paper centered on how active-learning
+                  strategies compare when boundary quality is treated as a
+                  first-class endpoint rather than a side metric.
+                </p>
                 <p class="pub-links">
                   <a href="https://github.com/Mo7aisen/phd_segmentation_xai_app_nyx_mirror" target="_blank" rel="noreferrer">Project repository</a>
                 </p>
@@ -180,6 +252,11 @@
                   Flagship follow-on manuscript focused on guarded acquisition,
                   dataset shift, and boundary-critical evaluation.
                 </p>
+                <p class="pub-summary">
+                  A broader research story about method development, transfer,
+                  clean-surface adjudication, and why some apparent improvements
+                  do not survive stricter validation.
+                </p>
                 <p class="pub-links">
                   <a href="https://github.com/Mo7aisen/phd_segmentation_xai_app_nyx_mirror" target="_blank" rel="noreferrer">Project repository</a>
                 </p>
@@ -197,6 +274,10 @@
                 <p class="pub-venue">
                   Current mechanism-oriented research line spanning JSRT,
                   Montgomery, and Shenzhen.
+                </p>
+                <p class="pub-summary">
+                  This work asks whether active-learning policies actually keep
+                  useful hidden-difficulty signals during realized selection.
                 </p>
                 <p class="pub-links">
                   <a href="https://github.com/Mo7aisen/phd_segmentation_xai_app_nyx_mirror" target="_blank" rel="noreferrer">Project repository</a>
