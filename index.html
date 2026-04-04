@@ -26,41 +26,48 @@
       <main id="top">
         <section class="hero">
           <p class="eyebrow">PhD Researcher</p>
-          <h1>Trustworthy medical AI for segmentation, shift, and real-world evaluation.</h1>
+          <h1>Building trustworthy medical AI for segmentation under shift.</h1>
           <p class="lead">
-            I am Mohammed Mohaisen, a PhD researcher working on medical image
-            segmentation, active learning, uncertainty, data curation, and
-            boundary-sensitive evaluation for clinically meaningful machine
-            learning systems.
+            I am Mohammed Mohaisen, a PhD researcher at the Artificial
+            Intelligence Research Group, Budapest University of Technology and
+            Economics. My current work focuses on medical image segmentation,
+            active learning, data curation, and boundary-aware evaluation for
+            more reliable clinical AI systems.
           </p>
           <div class="hero-actions">
-            <a class="button button-primary" href="#projects">See projects</a>
+            <a class="button button-primary" href="#projects">Selected work</a>
             <a class="button button-secondary" href="#contact">Contact</a>
           </div>
           <ul class="hero-highlights" aria-label="Research highlights">
-            <li>Medical image segmentation</li>
-            <li>Active learning and uncertainty</li>
-            <li>Trustworthy evaluation beyond clean benchmarks</li>
+            <li>Lung segmentation and chest radiographs</li>
+            <li>Active learning, uncertainty, and hidden-error analysis</li>
+            <li>Dataset shift, curation, and trustworthy evaluation</li>
           </ul>
         </section>
 
         <section class="section" id="about">
           <div class="section-heading">
             <p class="section-kicker">About</p>
-            <h2>Research-first, clear, and easy to browse.</h2>
+            <h2>Research profile</h2>
           </div>
           <div class="two-column">
             <div>
               <p>
                 I study how medical AI systems behave when evaluation moves from
-                idealized settings to harder, more realistic ones involving
-                distribution shift, curation differences, annotation noise, and
-                clinically meaningful boundary errors.
+                clean benchmark settings to harder, more realistic conditions
+                involving dataset shift, curation differences, annotation noise,
+                and clinically meaningful boundary errors.
               </p>
               <p>
-                A major part of my work focuses on lung segmentation, reliable
-                active learning, HD95 and boundary Dice, and mechanism-oriented
-                analysis of why acquisition strategies succeed or fail.
+                A major part of my work focuses on lung segmentation,
+                boundary-sensitive metrics such as HD95 and boundary Dice, and
+                mechanism-oriented analysis of why acquisition strategies
+                succeed, collapse, or fail to generalize.
+              </p>
+              <p>
+                I am especially interested in building evaluation pipelines that
+                make medical AI claims more honest, reproducible, and useful
+                beyond narrow leaderboard-style comparisons.
               </p>
             </div>
             <aside class="profile-card">
@@ -70,13 +77,21 @@
                 <dd>Mohammed Mohaisen</dd>
                 <dt>Role</dt>
                 <dd>PhD Researcher</dd>
-                <dt>Focus</dt>
-                <dd>Medical AI, segmentation, active learning, trustworthy evaluation</dd>
-                <dt>Public profile</dt>
+                <dt>Affiliation</dt>
                 <dd>
-                  <a href="https://github.com/Mo7aisen" target="_blank" rel="noreferrer"
-                    >GitHub</a
-                  >
+                  Artificial Intelligence Research Group<br />
+                  Department of Measurement and Information Systems<br />
+                  Budapest University of Technology and Economics
+                </dd>
+                <dt>Location</dt>
+                <dd>Budapest, Hungary</dd>
+                <dt>Focus</dt>
+                <dd>Medical AI, active learning, segmentation, trustworthy evaluation</dd>
+                <dt>Profiles</dt>
+                <dd>
+                  <a href="https://www.mit.bme.hu/en/phd-students/mohaisen" target="_blank" rel="noreferrer">BME profile</a><br />
+                  <a href="https://github.com/Mo7aisen" target="_blank" rel="noreferrer">GitHub</a><br />
+                  <a href="https://orcid.org/0009-0003-8774-0078" target="_blank" rel="noreferrer">ORCID</a>
                 </dd>
               </dl>
             </aside>
@@ -93,8 +108,9 @@
               <h3>Reliable Active Learning</h3>
               <p>
                 Developing and testing acquisition strategies that improve
-                downstream utility without creating misleading gains that fail to
-                hold under stronger validation or test settings.
+                downstream utility without creating misleading gains that
+                disappear under stronger validation, transfer, or locked-holdout
+                settings.
               </p>
             </article>
             <article class="info-card">
@@ -109,7 +125,7 @@
               <h3>Data Quality and Curation</h3>
               <p>
                 Analyzing how curated subsets, annotation quality, and cohort
-                mismatch can change the apparent behavior of both models and
+                mismatch change the apparent behavior of both models and
                 acquisition strategies.
               </p>
             </article>
@@ -126,49 +142,64 @@
 
         <section class="section" id="projects">
           <div class="section-heading">
-            <p class="section-kicker">Projects</p>
-            <h2>Selected public work</h2>
+            <p class="section-kicker">Selected Work</p>
+            <h2>Manuscripts and research outputs</h2>
           </div>
           <div class="publication-list">
             <article class="publication">
-              <p class="pub-year">Code</p>
+              <p class="pub-year">Manuscript</p>
               <div>
-                <h3>XAI Lung Segmentation</h3>
+                <h3>
+                  Boundary-Focused Benchmarking of Active Learning for Chest
+                  Radiograph Lung Segmentation Under Random Initialization
+                </h3>
                 <p class="pub-authors">
-                  Research code and tooling around medical image segmentation,
-                  explainability, evaluation, and active-learning workflows.
+                  Mohammed Mohaisen, Daniel Hadhazi, Gabor Hullam
                 </p>
-                <p class="pub-venue">Public GitHub repository</p>
+                <p class="pub-venue">
+                  Benchmark manuscript on active learning, Dice, and HD95 for
+                  chest radiograph lung segmentation.
+                </p>
                 <p class="pub-links">
-                  <a href="https://github.com/Mo7aisen/xai-lung-segmentation">Repository</a>
+                  <a href="https://github.com/Mo7aisen/phd_segmentation_xai_app_nyx_mirror" target="_blank" rel="noreferrer">Project repository</a>
                 </p>
               </div>
             </article>
             <article class="publication">
-              <p class="pub-year">Code</p>
+              <p class="pub-year">Manuscript</p>
               <div>
-                <h3>XAI Shift Fingerprints</h3>
+                <h3>
+                  A Guarded HD95-Aware Active-Learning Framework for
+                  Boundary-Critical Chest Radiograph Segmentation under Dataset
+                  Shift
+                </h3>
                 <p class="pub-authors">
-                  Work on attribution-based shift analysis, dataset comparison,
-                  and behavior under domain mismatch.
+                  Mohammed Mohaisen, Daniel Hadhazi, Gabor Hullam
                 </p>
-                <p class="pub-venue">Public GitHub repository</p>
+                <p class="pub-venue">
+                  Flagship follow-on manuscript focused on guarded acquisition,
+                  dataset shift, and boundary-critical evaluation.
+                </p>
                 <p class="pub-links">
-                  <a href="https://github.com/Mo7aisen/xai-shift-fingerprints">Repository</a>
+                  <a href="https://github.com/Mo7aisen/phd_segmentation_xai_app_nyx_mirror" target="_blank" rel="noreferrer">Project repository</a>
                 </p>
               </div>
             </article>
             <article class="publication">
-              <p class="pub-year">Code</p>
+              <p class="pub-year">Research</p>
               <div>
-                <h3>UARF-AQA</h3>
+                <h3>Mechanism analysis for hidden error, uncertainty, and selection order</h3>
                 <p class="pub-authors">
-                  Public research-facing code connected to robustness,
-                  attribution, and quality analysis in medical AI workflows.
+                  Ongoing work on why some active-learning strategies preserve
+                  difficult cases earlier while others lose that signal during
+                  realized acquisition.
                 </p>
-                <p class="pub-venue">Public GitHub repository</p>
+                <p class="pub-venue">
+                  Current mechanism-oriented research line spanning JSRT,
+                  Montgomery, and Shenzhen.
+                </p>
                 <p class="pub-links">
-                  <a href="https://github.com/Mo7aisen/UARF-AQA">Repository</a>
+                  <a href="https://github.com/Mo7aisen/phd_segmentation_xai_app_nyx_mirror" target="_blank" rel="noreferrer">Project repository</a>
                 </p>
               </div>
             </article>
@@ -183,10 +214,10 @@
           <div class="list-panel">
             <article class="list-item">
               <p class="item-meta">Research line</p>
-              <h3>Active learning for lung segmentation</h3>
+              <h3>Trustworthy evaluation for active learning in segmentation</h3>
               <p>
                 Comparing acquisition strategies with attention to calibration,
-                generalization, and clinically meaningful error measures.
+                transfer behavior, and clinically meaningful error measures.
               </p>
             </article>
             <article class="list-item">
@@ -200,7 +231,7 @@
             </article>
             <article class="list-item">
               <p class="item-meta">Research line</p>
-              <h3>Shift, curation, and trustworthy validation</h3>
+              <h3>Dataset shift, curation, and validation-to-test gaps</h3>
               <p>
                 Investigating how dataset quality, subset curation, and
                 validation-to-test gaps affect what can be claimed about model
@@ -213,17 +244,20 @@
         <section class="section" id="contact">
           <div class="section-heading">
             <p class="section-kicker">Contact</p>
-            <h2>Reach me through GitHub for now.</h2>
+            <h2>Get in touch</h2>
           </div>
           <div class="contact-box">
             <p>
-              The easiest current contact path is my GitHub profile:
-              <a href="https://github.com/Mo7aisen">github.com/Mo7aisen</a>.
+              Email:
+              <a href="mailto:mohaisen@mit.bme.hu">mohaisen@mit.bme.hu</a>
             </p>
             <p>
-              If you send me your university, lab, email, Google Scholar, CV,
-              and paper links, I can make this page substantially better in one
-              pass.
+              Official profile:
+              <a href="https://www.mit.bme.hu/en/phd-students/mohaisen" target="_blank" rel="noreferrer">BME PhD page</a>
+            </p>
+            <p>
+              Code and ongoing research materials:
+              <a href="https://github.com/Mo7aisen" target="_blank" rel="noreferrer">GitHub</a>
             </p>
           </div>
         </section>
