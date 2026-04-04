@@ -43,7 +43,7 @@ a:hover {
 }
 
 .page-shell {
-  width: min(1040px, calc(100% - 32px));
+  width: min(1080px, calc(100% - 32px));
   margin: 28px auto;
   padding: 18px;
   border: 1px solid var(--line);
@@ -91,7 +91,7 @@ a:hover {
 }
 
 .hero {
-  padding: 24px 4px 42px;
+  padding: 32px 4px 46px;
   border-bottom: 1px solid var(--line);
 }
 
@@ -99,7 +99,7 @@ a:hover {
 .section-kicker,
 .item-meta,
 .pub-year {
-  margin: 0 0 10px;
+  margin: 0 0 12px;
   font-size: 0.78rem;
   font-weight: 700;
   letter-spacing: 0.16em;
@@ -112,12 +112,13 @@ h2,
 h3 {
   margin: 0;
   font-family: var(--serif);
-  line-height: 1.12;
+  line-height: 1.08;
 }
 
 h1 {
-  max-width: 12ch;
-  font-size: clamp(2.6rem, 6vw, 4.7rem);
+  max-width: 18ch;
+  font-size: clamp(2.9rem, 6vw, 5.3rem);
+  text-wrap: balance;
 }
 
 h2 {
@@ -130,8 +131,8 @@ h3 {
 
 .lead {
   max-width: 760px;
-  margin: 18px 0 0;
-  font-size: 1.15rem;
+  margin: 22px 0 0;
+  font-size: 1.16rem;
   color: var(--muted);
 }
 
@@ -139,7 +140,7 @@ h3 {
   display: flex;
   flex-wrap: wrap;
   gap: 14px;
-  margin: 26px 0 24px;
+  margin: 28px 0 24px;
 }
 
 .button {
@@ -195,11 +196,6 @@ h3 {
 .section-heading {
   max-width: 760px;
   margin-bottom: 24px;
-}
-
-.section-note {
-  margin-top: 12px;
-  color: var(--muted);
 }
 
 .two-column {
@@ -268,11 +264,6 @@ h3 {
   margin: 8px 0 0;
 }
 
-.dot-sep {
-  padding: 0 6px;
-  color: var(--muted);
-}
-
 .site-footer {
   padding: 24px 4px 6px;
   color: var(--muted);
@@ -307,11 +298,15 @@ h3 {
   .card-grid {
     grid-template-columns: 1fr;
   }
+
+  h1 {
+    max-width: 100%;
+  }
 }
 
 @media (max-width: 640px) {
   .page-shell {
-    width: min(100% - 18px, 1040px);
+    width: min(100% - 18px, 1080px);
     margin: 9px auto;
     padding: 14px;
     border-radius: 20px;
@@ -322,6 +317,6 @@ h3 {
   }
 
   .hero {
-    padding-top: 10px;
+    padding-top: 14px;
   }
 }
