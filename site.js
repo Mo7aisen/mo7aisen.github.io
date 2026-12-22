@@ -6,7 +6,8 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&nav.classList.conta
 const links=Array.from(nav.querySelectorAll('a'));
 function track(){let a=links.filter(a=>document.querySelector(a.hash).getBoundingClientRect().top<=window.innerHeight*.32).pop()||links[0];if(scrollY+innerHeight>=document.documentElement.scrollHeight-4)a=links[links.length-1];for(const l of links){if(l===a)l.setAttribute('aria-current','location');else l.removeAttribute('aria-current')}}
 addEventListener('scroll',track,{passive:true});addEventListener('resize',track);track();
-const c=document.querySelector('#lungs'),ctx=c.getContext('2d');
+const c=document.createElement('canvas'),ctx=c.getContext('2d');
+c.width=800;c.height=680;
 const shapes=['M-58 58 C-118 47 -214 224 -213 352 Q-216 446 -169 407 C-110 374 -53 380 -42 346 C-13 278 -25 134 -36 84 Q-39 62 -58 58','M62 58 C120 50 209 220 213 356 Q217 446 166 410 C124 385 70 396 72 361 C90 317 96 290 49 247 Q25 222 29 163 Q31 57 62 58'];
 const paths=shapes.map(s=>new Path2D(s));let seed=333;
 function rand(){seed=(seed*1664525+1013904223)>>>0;return seed/4294967296}
@@ -59,11 +60,19 @@ function lobe(side){
  return g.canvas;
 }
 const lobes=[lobe(0),lobe(1)],air=layer();
+// Keep terminal branches inside their respective lobes.
+let currentSide=0;
+function withinLobe(x,y){
+ const rows=profiles[currentSide],k=rows.findIndex(row=>row[0]>=y);
+ if(k<=0||y<85||y>385)return false;
+ const a=rows[k-1],b=rows[k],r=(y-a[0])/(b[0]-a[0]);
+ return x>a[1]*(1-r)+b[1]*r+9 && x<a[2]*(1-r)+b[2]*r-10;
+}
 function stem(g,x,y,tx,ty,w,level){
  const dx=tx-x,dy=ty-y,L=Math.hypot(dx,dy),mx=x+.55*dx+.15*dy,my=y+.55*dy-.15*dx;
  const color=level>3?'#1249bb':'#1768e4';
  g.beginPath();g.moveTo(x,y);g.quadraticCurveTo(mx,my,tx,ty);
- g.strokeStyle='rgba(255,255,255,.62)';g.lineWidth=w*1.6;g.stroke();
+ g.strokeStyle='rgba(255,255,255,.62)';g.lineWidth=w*.96;g.stroke();
  g.strokeStyle=color;g.globalAlpha=.7;g.lineWidth=w*.42;g.stroke();g.globalAlpha=1;
  for(let j=0;j<L*w*.95;j++){
   const t=rand(),v=1-t,d=(.5-.14*t)*w*Math.cos(tau*rand());
@@ -73,7 +82,10 @@ function stem(g,x,y,tx,ty,w,level){
  for(const dir of [-1,1]){
   const a=Math.atan2(dy,dx)+dir*(.23+rand()*.5),len=Math.min(48,L*.69)*(.77+rand()*.4);
   const end=tx+Math.cos(a)*len,h=ty+Math.sin(a)*len;
-  if(end>32&&end<208&&h>84&&h<385)stem(g,tx,ty,end,h,w*.59,level-1)
+  for(const f of [1,.75,.55,.35]){
+   const ex=tx+f*(end-tx),ey=ty+f*(h-ty);
+   if(withinLobe(ex,ey)){stem(g,tx,ty,ex,ey,w*.59,level-1);break}
+  }
  }
 }
 for(let j=0;j<45;j++){
@@ -84,22 +96,15 @@ for(let j=0;j<45;j++){
  }
 }
 for(const s of [-1,1]){
- air.save();air.scale(s,1);air.lineCap='round';
+ currentSide=s>0?1:0;air.save();air.scale(s,1);air.lineCap='round';
  stem(air,0,133,66,188,15,0);stem(air,65,188,96,142,8,4);
  stem(air,65,188,127,201,7,4);stem(air,65,188,113,266,10,0);
  stem(air,112,265,154,281,6,3);stem(air,112,265,131,328,6,4);
- stem(air,85,222,70,260,5,3);air.restore();
+ stem(air,85,222,s>0?88:65,256,5,3);air.restore();
 }
-function render(x=0,y=0){
- ctx.setTransform(c.width/540,0,0,c.height/455,0,0);ctx.clearRect(0,0,540,455);
- for(let i=0;i<2;i++)ctx.drawImage(lobes[i],x*(i?3:5),y*3,540,455);
- ctx.drawImage(air.canvas,x*10,y*6,540,455)
-}
-render();
-if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
- c.addEventListener('pointermove',ev=>{if(ev.pointerType==='mouse')render(ev.offsetX/c.offsetWidth-.5,ev.offsetY/c.offsetHeight-.5)});
- c.addEventListener('pointerleave',()=>render());
-}
+ctx.setTransform(c.width/540,0,0,c.height/455,0,0);
+for(const lung of lobes)ctx.drawImage(lung,0,0,540,455);
+ctx.drawImage(air.canvas,0,0,540,455);
 // Schematic illustrations of explanation maps and case selection.
 function tile(id){
  const g=document.getElementById(id).getContext('2d'),cam=id==='cam';
